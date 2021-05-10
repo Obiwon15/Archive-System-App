@@ -21,8 +21,31 @@ namespace archivesystemWebUI.Controllers
         }
         public ActionResult Index()
         {
-            var model = _homeService.GetAllCounts();
-            return View(model);
+            if (User.IsInRole("Admin"))
+            {
+                var adminVm = _homeService.GetAdminDashboardCount();
+                return View(adminVm);
+            }
+
+            if (User.IsInRole("Secretary"))
+            {
+                var secretaryVm = _homeService.GetSecretaryDashboardCount();
+                return View(secretaryVm);
+            }
+
+            if (User.IsInRole("DeptOfficer"))
+            {
+                var officerVm = _homeService.GetOfficersDashboardCount();
+                return View(officerVm);
+            }
+
+            if (User.IsInRole("HOD"))
+            {
+                var hodVm = _homeService.GetHodDashBoardCount();
+                return View(hodVm);
+            }
+
+            return View();
         }
 
         public ActionResult EmployeeDashboard()

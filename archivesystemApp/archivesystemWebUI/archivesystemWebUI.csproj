@@ -260,10 +260,9 @@
     <Compile Include="Models\ApplicationVm.cs" />
     <Compile Include="Models\AssignDeptsVm.cs" />
     <Compile Include="Models\AssignUsersVm.cs" />
-    <Compile Include="Models\CardsVm.cs" />
+    <Compile Include="Models\OfficersDashboardCardsVm.cs" />
     <Compile Include="Models\CodeStatus.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
-    <Compile Include="Models\DashboardCardsVm.cs" />
     <Compile Include="Models\DataLayers\ApplicationsDataView.cs" />
     <Compile Include="Models\DataLayers\ApplicationsToSignDataView.cs" />
     <Compile Include="Models\DataLayers\ApprovalDataView.cs" />
@@ -287,11 +286,13 @@
     <Compile Include="Models\FolderModels\MoveItemViewModel.cs" />
     <Compile Include="Models\FolderModels\SaveFolderViewModel.cs" />
     <Compile Include="Models\FolderModels\SubfolderViewModel.cs" />
+    <Compile Include="Models\HodDashBoardCardsVm.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\RoleViewModels\AddOrEditRoleViewModel.cs" />
     <Compile Include="Models\RoleViewModels\AddtoRoleViewModel.cs" />
     <Compile Include="Models\RoleViewModels\RemoveUserFromRoleViewModel.cs" />
     <Compile Include="Models\RoleViewModels\UsersInRoleViewModel.cs" />
+    <Compile Include="Models\SecretaryDashboardCardsVm.cs" />
     <Compile Include="Models\SignVm.cs" />
     <Compile Include="Models\TicketViewModel.cs" />
     <Compile Include="Models\UpdateUserVm.cs" />
@@ -575,13 +576,15 @@
     <Content Include="Views\Applications\Disapproved.cshtml" />
     <Content Include="Views\Applications\Forwarded.cshtml" />
     <Content Include="Views\Shared\_DashboardTables.cshtml" />
-    <Content Include="Views\Shared\_DashboardCards.cshtml" />
     <Content Include="Views\Department\ViewAllUsersInDept.cshtml" />
     <Content Include="Views\Faculty\ViewAllDepartmentsInFaculty.cshtml" />
     <Content Include="Views\Department\_EditDepartment.cshtml" />
     <Content Include="Views\Faculty\_EditFaculty.cshtml" />
     <Content Include="Views\FileMeta\Details.cshtml" />
     <Content Include="Views\Shared\_AdminCards.cshtml" />
+    <Content Include="Views\Shared\_SecretaryDashboardCards.cshtml" />
+    <Content Include="Views\Shared\_HodDashboardCards.cshtml" />
+    <Content Include="Views\Shared\_OfficerDashboardCards.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

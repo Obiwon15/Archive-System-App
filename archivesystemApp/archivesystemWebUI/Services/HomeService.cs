@@ -2,8 +2,6 @@
 using archivesystemWebUI.Interfaces;
 using archivesystemWebUI.Models;
 using System.Linq;
-using System.Web;
-using Microsoft.AspNet.Identity;
 
 namespace archivesystemWebUI.Services
 {
@@ -15,10 +13,8 @@ namespace archivesystemWebUI.Services
         private readonly IDeptRepository _deptRepository;
         private readonly IFacultyRepository _facultyRepository;
         private readonly IAccessDetailsRepository _accessDetailsRepository;
-        private readonly IApplicationRepo _applicationRepo;
-        private static HttpContext Context => HttpContext.Current;
-        private static string UserId => Context.User.Identity.GetUserId();
-        public HomeService(IUserRepository userRepository, IRoleService roleService, IApplicationService applicationService ,IDeptRepository deptRepository, IFacultyRepository facultyRepository, IAccessDetailsRepository accessDetailsRepository, IApplicationRepo applicationRepo)
+        
+        public HomeService(IUserRepository userRepository, IRoleService roleService, IApplicationService applicationService ,IDeptRepository deptRepository, IFacultyRepository facultyRepository, IAccessDetailsRepository accessDetailsRepository)
         {
             _userRepository = userRepository;
             _roleService = roleService;
@@ -26,50 +22,60 @@ namespace archivesystemWebUI.Services
             _deptRepository = deptRepository;
             _facultyRepository = facultyRepository;
             _accessDetailsRepository = accessDetailsRepository;
-            _applicationRepo = applicationRepo;
         }
 
-        public DashboardCardsVm GetAllCounts()
+        public AdminDashboardCardsVm GetAdminDashboardCount()
         {
             var adminVm = new AdminDashboardCardsVm
             {
-                Appusers = _userRepository.GetAll().OrderBy(m => m.Name),
-                Roles = _roleService.GetAllRoles(),
-                Departments = _deptRepository.GetAll(),
-                Faculties = _facultyRepository.GetAll(),
-                AccessDetails = _accessDetailsRepository.GetAccessDetails().OrderByDescending(m => m.AccessLevel.Level)
+                Appusers = _userRepository.GetAll().OrderBy(m => m.Name).Count(),
+                Roles = _roleService.GetAllRoles().Count(),
+                Departments = _deptRepository.GetAll().Count(),
+                Faculties = _facultyRepository.GetAll().Count(),
+                AccessDetails = _accessDetailsRepository.GetAccessDetails().OrderByDescending(m => m.AccessLevel.Level).Count()
             };
 
-            if (Context.User.IsInRole("Admin"))
-            {
-                //add a new CardsVm as admin does not have an AppUser data
-                var card = new CardsVm();
-                var vm1 = new DashboardCardsVm
-                {
-                    AdminDashboardCardsVm = adminVm,
-                    CardsViewModel = card
-                };
+            return adminVm;
+        }
 
-                return vm1;
-            }
-
-            var user = _userRepository.Find(c => c.UserId == UserId).SingleOrDefault();
-            var userApplications = _applicationRepo.Find(u => u.UserId == user.Id);
-            var cardsVm = new CardsVm
+        public OfficersDashboardCardsVm GetOfficersDashboardCount()
+        {
+            var officerVm = new OfficersDashboardCardsVm
             {
-                TotalRequests = userApplications.ToArray().Length,
+                TotalRequests = _applicationService.UserApplications().Count(),
                 DeclinedRequests = _applicationService.ApplicationsToSign(false).Count(),
                 SignedRequests = _applicationService.ApplicationsToSign(true).Count(),
                 UnsignedRequests = _applicationService.ApplicationsToSign().Count()
             };
 
-            var vm = new DashboardCardsVm
+            return officerVm;
+        }
+
+        public SecretaryDashboardCardsVm GetSecretaryDashboardCount()
+        {
+            var secretaryVm = new SecretaryDashboardCardsVm
             {
-                AdminDashboardCardsVm = adminVm,
-                CardsViewModel = cardsVm
+                TotalRequests = _applicationService.UserApplications().Count(),
+                IncomingRequests = _applicationService.IncomingAppsApplications().Count(),
+                ReceivedRequests = _applicationService.IncomingAppsApplications(false, true).Count(),
+                RejectedRequests = _applicationService.IncomingAppsApplications(false, false).Count()
             };
 
-            return vm;
+            return secretaryVm;
         }
+
+        public HodDashBoardCardsVm GetHodDashBoardCount()
+        {
+            var hodVm = new HodDashBoardCardsVm
+            {
+                TotalRequests = _applicationService.UserApplications().Count(),
+                RejectedRequests = _applicationService.IncomingAppsApplications(false, false).Count(),
+                ApprovedRequests = _applicationService.ApplicationsToApprove(true, true).Count(),
+                UnApprovedRequests = _applicationService.ApplicationsToApprove(true, false).Count()
+            };
+
+            return hodVm;
+        }
+
     }
 }

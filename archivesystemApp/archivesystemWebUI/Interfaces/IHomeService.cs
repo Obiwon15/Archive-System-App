@@ -1,15 +1,12 @@
 ﻿using archivesystemWebUI.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace archivesystemWebUI.Interfaces
 {
     public interface IHomeService
     {
-        DashboardCardsVm GetAllCounts();
-
+        AdminDashboardCardsVm GetAdminDashboardCount();
+        OfficersDashboardCardsVm GetOfficersDashboardCount();
+        SecretaryDashboardCardsVm GetSecretaryDashboardCount();
+        HodDashBoardCardsVm GetHodDashBoardCount();
     }
 }

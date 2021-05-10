@@ -32,15 +32,30 @@
         </div>
     }
 
-    @if (User.IsInRole("Admin"))
-    {
-        @Html.Partial("_AdminCards")
-        @Html.Partial("_DashboardTables")
+    @{
+        if (User.IsInRole("Admin"))
+        {
+            @Html.Partial("_AdminCards")
+            @Html.Partial("_DashboardTables")
+        }
+
+        if (User.IsInRole("HOD"))
+        {
+            @Html.Partial("_HodDashboardCards")
+        }
+        
+        if (User.IsInRole("DeptOfficer"))
+        {
+            @Html.Partial("_OfficerDashboardCards")
+        }
+        
+        if (User.IsInRole("Secretary"))
+        {
+            @Html.Partial("_SecretaryDashboardCards")
+        }
+
     }
-    else
-    {
-        @Html.Partial("_DashboardCards")
-    }
+    
 
 
 
