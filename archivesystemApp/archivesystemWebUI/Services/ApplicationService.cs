@@ -1,20 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
 using System.Security.Principal;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using archivesystemDomain.Entities;
 using archivesystemDomain.Interfaces;
-using archivesystemDomain.Services;
 using archivesystemWebUI.Interfaces;
 using archivesystemWebUI.Models;
 using AutoMapper;
 using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.EntityFramework;
-using Microsoft.AspNet.Identity.Owin;
 
 namespace archivesystemWebUI.Services
 {
@@ -704,7 +700,7 @@ namespace archivesystemWebUI.Services
             return applications;
         }
 
-        public IEnumerable<Application>ApplicationsToSign(bool? signed = null)
+        public IEnumerable<Application> ApplicationsToSign(bool? signed = null)
         {
             var user = _userRepository.Find(c => c.UserId == UserId).SingleOrDefault();
             if (user == null)

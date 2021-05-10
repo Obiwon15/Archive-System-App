@@ -1,12 +1,12 @@
-﻿using archivesystemDomain.Entities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using archivesystemDomain.Entities;
 
 namespace archivesystemWebUI.Models
 {
-    public class CardsViewModel
+    public class AdminDashboardCardsVm
     {
         public IEnumerable<AppUser> Appusers { get; set; }
         public IEnumerable<Department> Departments { get; set; }

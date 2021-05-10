@@ -21,7 +21,7 @@ namespace archivesystemWebUI.Controllers
         }
         public ActionResult Index()
         {
-            var model = _homeService.GetAllClasses();
+            var model = _homeService.GetAllCounts();
             return View(model);
         }
 

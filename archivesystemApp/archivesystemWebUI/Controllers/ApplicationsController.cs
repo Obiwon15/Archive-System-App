@@ -494,7 +494,7 @@ namespace archivesystemWebUI.Controllers
            
         }
 
-        public ActionResult  Archive(int id)
+        public ActionResult Archive(int id)
         {
 
             var (archive, msg) = _applicationService.Archive(id);
@@ -539,6 +539,5 @@ namespace archivesystemWebUI.Controllers
                 model.Departments = _departmentService.GetAllDepartmentToList();
             }
         }
-
     }
 }

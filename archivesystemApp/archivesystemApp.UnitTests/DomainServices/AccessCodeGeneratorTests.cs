@@ -28,7 +28,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void NewCode_ContainsStaffId_ReturnsString()
         {
             // Act
-            var result = _accessCodeGenerator.NewCode(_staffId);
+            var result = _accessCodeGenerator.NewOTP();
 
             // Assert
             Assert.That(result, Does.Contain(_staffId));
@@ -39,7 +39,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void NewCode_ContainsGuid_ReturnsTrue()
         {
             // Act
-            var result = _accessCodeGenerator.NewCode(_staffId);
+            var result = _accessCodeGenerator.NewOTP();
 
             // Assert
             Assert.That(result.Length > _staffId.Length);
@@ -50,7 +50,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void HashCode_WhenCalled_ReturnsHashedAccessCode()
         {
             // Arrange
-            var code =_accessCodeGenerator.NewCode(_staffId);
+            var code =_accessCodeGenerator.NewOTP();
 
             // Act
             var result = _accessCodeGenerator.HashCode(code);
@@ -64,7 +64,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void VerifyCode_CodeMathchesHash_ReturnsTrue()
         {
             // Arrange
-            var code = _accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewOTP();
             var hash = _accessCodeGenerator.HashCode(code);
 
             // Act
@@ -78,7 +78,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void VerifyCode_CodeDoesNotMathchHash_ReturnsTrue()
         {
             // Arrange
-            var code = _accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewOTP();
             var hash = _accessCodeGenerator.HashCode(code);
 
             // Act
@@ -92,7 +92,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void GenerateCode_ForAddMethod_ReturnsTrue()
         {
             // Arrange
-            var code = _accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewOTP();
             var hash = _accessCodeGenerator.HashCode(code);
 
             // Act

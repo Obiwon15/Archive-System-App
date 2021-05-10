@@ -9,7 +9,7 @@ namespace archivesystemWebUI.Interfaces
 {
     public interface IHomeService
     {
-        CardsViewModel GetAllClasses();
+        DashboardCardsVm GetAllCounts();
 
     }
 }
