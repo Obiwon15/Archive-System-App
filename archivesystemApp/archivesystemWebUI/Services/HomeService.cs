@@ -11,16 +11,18 @@ namespace archivesystemWebUI.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IRoleService _roleService;
+        private readonly IApplicationService _applicationService;
         private readonly IDeptRepository _deptRepository;
         private readonly IFacultyRepository _facultyRepository;
         private readonly IAccessDetailsRepository _accessDetailsRepository;
         private readonly IApplicationRepo _applicationRepo;
         private static HttpContext Context => HttpContext.Current;
         private static string UserId => Context.User.Identity.GetUserId();
-        public HomeService(IUserRepository userRepository, IRoleService roleService, IDeptRepository deptRepository, IFacultyRepository facultyRepository, IAccessDetailsRepository accessDetailsRepository, IApplicationRepo applicationRepo)
+        public HomeService(IUserRepository userRepository, IRoleService roleService, IApplicationService applicationService ,IDeptRepository deptRepository, IFacultyRepository facultyRepository, IAccessDetailsRepository accessDetailsRepository, IApplicationRepo applicationRepo)
         {
             _userRepository = userRepository;
             _roleService = roleService;
+            _applicationService = applicationService;
             _deptRepository = deptRepository;
             _facultyRepository = facultyRepository;
             _accessDetailsRepository = accessDetailsRepository;
@@ -56,9 +58,9 @@ namespace archivesystemWebUI.Services
             var cardsVm = new CardsVm
             {
                 TotalRequests = userApplications.ToArray().Length,
-                DeclinedRequests = userApplications.Where(s => s.Approve == false).ToArray().Length,
-                SignedRequests = userApplications.Where(s => s.Approve == true).ToArray().Length,
-                UnsignedRequests = userApplications.Where(s => s.Approve == null).ToArray().Length
+                DeclinedRequests = _applicationService.ApplicationsToSign(false).Count(),
+                SignedRequests = _applicationService.ApplicationsToSign(true).Count(),
+                UnsignedRequests = _applicationService.ApplicationsToSign().Count()
             };
 
             var vm = new DashboardCardsVm
