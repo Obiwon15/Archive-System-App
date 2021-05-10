@@ -131,7 +131,8 @@ namespace archivesystemWebUI.Services
                 await _unitOfWork.SaveAsync();
 
                 await _emailSender.SendEmailAsync(application.User.Email, $"RE: {application.Title}",
-                    $"Hi, {application.User.Name} your  <a href=" + callbackUrl + ">Application</a> was rejected  by {user.Name}. Reason: {appReceived.RejectionMsg}");
+                    $"Hi, {application.User.Name} your  <a href=\"" + callbackUrl + $"\">Application</a> was rejected  by {user.Name}." +
+                    $" \r\n Reason: {appReceived.RejectionMsg}");
 
                 return (true, "");
             }
@@ -166,7 +167,7 @@ namespace archivesystemWebUI.Services
 
                 await _unitOfWork.SaveAsync();
                 await _emailSender.SendEmailAsync(application.User.Email, $"RE: {application.Title}",
-                    $"Hi, {application.User.Name} Your <a href=" + callbackUrl + ">Application</a> has been Accepted by {user.Name}");
+                    $"Hi, {application.User.Name} Your <a href=\"" + callbackUrl + $"\">Application</a> has been Accepted by {user.Name}");
                 return (true, "");
             }
             catch (Exception e)
@@ -188,7 +189,7 @@ namespace archivesystemWebUI.Services
                     _ => _.Activities)
                 .SingleOrDefault();
 
-            var appToSign = application?.Approvals.SingleOrDefault(a => a.UserId == user.Id);
+            var appToSign = application?.Approvals.SingleOrDefault(a => a.UserId == user.Id && a.Approve == null);
 
             if (appToSign == null) return (false, "An Error Occured!");
 
@@ -224,7 +225,7 @@ namespace archivesystemWebUI.Services
                 var callbackUrl = _url.Action("Details", "Applications", new { id = application.Id }, protocol: Context.Request.Url.Scheme);
 
                 await _emailSender.SendEmailAsync(application.User.Email, $"RE: {application.Title}",
-                    $"Hi, {application.User.Name} {user.Name} Signed Your <a href=" + callbackUrl + ">Application</a>");
+                    $"Hi, {application.User.Name} {user.Name} Signed Your <a href=\"" + callbackUrl + "\">Application</a>");
 
                 await _emailSender.SendEmailAsync(nextSigner.Email, $"RE: {application.Title}",
                     $"Hi {nextSigner.Name}, You have Been Invited to Sign This  <a href=\"" + callbackUrl + "\">Application</a>");
@@ -342,7 +343,7 @@ namespace archivesystemWebUI.Services
                 
                 await _unitOfWork.SaveAsync();
                 await _emailSender.SendEmailAsync(application.User.Email, $"Approved: {application.Title}",
-                    $"Hi, {application.User.Name} The Hod Signed and Approved Your <a href=" + callbackUrl + ">Application</a>");
+                    $"Hi, {application.User.Name} The Hod Signed and Approved Your <a href=\"" + callbackUrl + "\">Application</a>");
                 return (true, "");
             }
             catch (Exception e)
@@ -384,7 +385,7 @@ namespace archivesystemWebUI.Services
                 var callbackUrl = _url.Action("Details", "Applications", new { id = application.Id }, protocol: Context.Request.Url.Scheme);
                 await _unitOfWork.SaveAsync();
                 await _emailSender.SendEmailAsync(application.User.Email, $"RE: {application.Title}",
-                    $"Hi, {application.User.Name} The Hod Signed  Your <a href=" + callbackUrl + ">Application</a> and will be Forwarded to another Department");
+                    $"Hi, {application.User.Name} The Hod Signed  Your <a href=\"" + callbackUrl + "\">Application</a> and will be Forwarded to another Department");
                 return (true, "");
             }
             catch (Exception e)
@@ -493,7 +494,7 @@ namespace archivesystemWebUI.Services
                 if (application.Signers.Select(a => a.UserId).Contains(id))
                 {
                     var signer = _userRepository.Get(id);
-                    return (false, $"{signer.Name} Already Exist", null);
+                    return (false, $"{signer.Name} Already Assigned", null);
                 }
 
                 application.Signers.Add(new Signer
@@ -728,8 +729,8 @@ namespace archivesystemWebUI.Services
             }
             var applications = _applicationRepo
                 .FindWithNavProps(
-                    a => a.Approvals.FirstOrDefault(r => r.UserId == user.Id && r.Approve == signed).UserId ==
-                        user.Id && a.SendToHead == sendToHead && a.Approve == approved, _ => _.Approvals, _ => _.ApplicationType).ToList();
+                    a => ( a.Approvals.FirstOrDefault(r => r.UserId == user.Id && r.Approve == signed).UserId ==
+                        user.Id || true) && a.SendToHead == sendToHead && a.Approve == approved, _ => _.Approvals, _ => _.ApplicationType).ToList();
             foreach (var application in applications)
             {
                 application.Approvals = application.Approvals.Where(c => c.UserId == user.Id).ToList();

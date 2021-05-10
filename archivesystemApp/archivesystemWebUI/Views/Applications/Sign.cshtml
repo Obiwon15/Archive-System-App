@@ -77,17 +77,13 @@
             window.location.reload();
 
         } else {
-            $("#modal_container").remove;
-            $.get(addButton.data("target")).done(
-                function(data) {
 
-                    $("#modal_container").html(data);
+                $("#modal_container").html(response);
 
-                    $("#modal_container").modal("show");
-                          
-                    $.validator.unobtrusive.parse("#signForm");
-                });
-            
+                $("#modal_container").modal("show");
+                      
+                $.validator.unobtrusive.parse("#signForm");
+                }
+
         }
-    }
 </script>

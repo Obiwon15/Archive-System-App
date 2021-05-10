@@ -34,7 +34,7 @@
                             <th>Title</th>
                             <th>RefNo</th>
                             <th>Type</th>
-                            <th>Sent At</th>
+                            @* <th>Sent At</th> *@
                         </tr>
                     </thead>
                     <tbody>
@@ -88,16 +88,16 @@
 
                         return '<span class="badge bg-inverse-primary">' + data + '</span>';
                     }
-                },
-
-
-                {
-                    data: "approval",
-                    render: function(data, type, application) {
-
-                        return '<span class="badge bg-inverse-info">' + data.inviteTime + '</span>';
-                    }
                 }
+
+
+//                {
+//                    data: "approval",
+//                    render: function(data, type, application) {
+//
+//                        return '<span class="badge bg-inverse-info">' + data.inviteTime + '</span>';
+//                    }
+//                }
             ]
         });
 

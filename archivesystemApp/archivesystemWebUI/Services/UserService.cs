@@ -85,7 +85,7 @@ namespace archivesystemWebUI.Services
                     .SendEmailAsync(user.Email,
                         "Complete Your Registration",
                         $"Hi, {user.Name} complete your Enrollment Process by clicking" +
-                        " <a href=" + callbackUrl + ">here</a>");
+                        " <a href=\"" + callbackUrl + "\">here</a>");
                 return (true, "success");
 
             }
@@ -216,7 +216,7 @@ namespace archivesystemWebUI.Services
                 await _emailSender.SendEmailAsync(email,
                     "Complete Your Registration", "Hi," + 
                     $" {name} complete your Enrollment Process by" +
-                    " clicking <a href=" + callbackUrl + ">here</a>");
+                    " clicking <a href=\"" + callbackUrl + "\">here</a>");
 
                 return (true, "Confirmation Link Sent");
             }
