@@ -6,6 +6,7 @@ using System.Web;
 using System.Web.Mvc;
 using archivesystemDomain.Entities;
 using archivesystemDomain.Interfaces;
+using archivesystemDomain.Services;
 using archivesystemWebUI.Infrastructures;
 using archivesystemWebUI.Interfaces;
 using archivesystemWebUI.Models;
@@ -19,12 +20,15 @@ namespace archivesystemWebUI.Controllers
       
         private readonly IFileService _fileService;
         private readonly IAccessLevelService _accessLevelService;
+        private readonly IUserAccessService _userAccessService;
+        private readonly IUserService _userService;
 
-
-        public FileMetaController(IFileService fileService , IAccessLevelService accessLevelService)
+        public FileMetaController(IFileService fileService , IAccessLevelService accessLevelService,IUserAccessService userAccessService, IUserService userService)
         {
             _fileService = fileService;
             _accessLevelService = accessLevelService;
+            _userAccessService = userAccessService;
+            _userService = userService;
         }
         
         // GET: FileMeta
@@ -100,23 +104,65 @@ namespace archivesystemWebUI.Controllers
             return PartialView(files);
         }
 
-        public FileContentResult GetFile(int id, string fileName)
+        [HttpGet]
+        public ActionResult GetFile(int id, string fileName)
         {
-            var file = _fileService.GetFile(id, fileName);
-
-            if (file==null)
-            {
-                return null;
-            }
-            
-            //Response.AppendHeader("Content-Disposition", "inline; filename=" + fileName
-            
-            if(file.IsArchived) return File(file.Content, "application/zip", fileName.Split('.')[0]+".zip");
-
-            Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
-            return File(file.Content, file.ContentType);
+            var model = new GetFileViewModel { FileId = id, FileName = fileName };
+            return PartialView("_VerifyAccess", model);
         }
 
-       
+        [HttpPost]
+        public FileContentResult GetFile(GetFileViewModel model)
+        {
+            
+
+            var file = _fileService.GetFile(model.FileId, model.FileName);
+
+            if (file == null) return null;
+
+            var user = _userService.GetById(HttpContext.User.Identity.GetUserId());
+            var userAccessDetails = _userAccessService.GetByAppUserId(user.result.Id);
+
+            if (file.AccessLevelId > userAccessDetails.AccessLevelId) return null;
+
+
+                //Response.AppendHeader("Content-Disposition", "inline; filename=" + fileName
+
+            if (file.IsArchived) return File(file.Content, "application/zip", model.FileName.Split('.')[0]+".zip");
+
+            Response.AddHeader("Content-Disposition", "attachment; filename=" + model.FileName);
+            return File(file.Content, file.ContentType);
+        }
+        
+        //public FileContentResult GetFile(int id, string fileName)
+        //{
+        //    var file = _fileService.GetFile(id, fileName);
+
+        //    if (file==null)
+        //    {
+        //        return null;
+        //    }
+            
+        //    //Response.AppendHeader("Content-Disposition", "inline; filename=" + fileName
+            
+        //    if(file.IsArchived) return File(file.Content, "application/zip", fileName.Split('.')[0]+".zip");
+
+        //    Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
+        //    return File(file.Content, file.ContentType);
+        //}
+
+       public JsonResult VerifyAccess(string AccessCode)
+        {
+            if (string.IsNullOrEmpty(AccessCode) || string.IsNullOrWhiteSpace(AccessCode))
+            {
+                return Json("Access Code cannot  be empty", JsonRequestBehavior.AllowGet);
+            }
+
+            var user = _userService.GetById(HttpContext.User.Identity.GetUserId());
+            var userAccessDetails = _userAccessService.GetByAppUserId(user.result.Id);
+            
+
+            return userAccessDetails.AccessCode == AccessCode ? Json(true, JsonRequestBehavior.AllowGet) : Json("This AccessCode is not valid", JsonRequestBehavior.AllowGet);
+        }
     }
 }

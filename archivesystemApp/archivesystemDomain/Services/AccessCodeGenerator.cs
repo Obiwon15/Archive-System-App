@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-using archivesystemDomain.Entities;
+﻿using archivesystemDomain.Entities;
 using archivesystemDomain.Interfaces;
-using BCrypt.Net;
+using System;
+using System.Security.Cryptography;
+using System.Threading.Tasks;
 
 namespace archivesystemDomain.Services
 {
@@ -24,6 +20,7 @@ namespace archivesystemDomain.Services
 
         public AccessCodeGenerator()
         {
+
         }
 
         public string NewOTP()
@@ -31,6 +28,15 @@ namespace archivesystemDomain.Services
             Random _random = new Random();
             var code = _random.Next(100000, 999999);
             return code.ToString();
+        }
+
+        public string NewCode()
+        {
+            var bytes = new byte[4];
+            var rng = RandomNumberGenerator.Create();
+            rng.GetBytes(bytes);
+            uint random = BitConverter.ToUInt32(bytes, 0) % 100000000;
+            return String.Format("{0:D8}", random);
         }
 
         public string HashCode(string code)
@@ -42,13 +48,13 @@ namespace archivesystemDomain.Services
 
         public bool VerifyCode(string code, string hashedcode)
         {
-             var verified = BCrypt.Net.BCrypt.Verify(code, hashedcode);
+            var verified = BCrypt.Net.BCrypt.Verify(code, hashedcode);
             return verified;
         }
 
         public async Task<string> GenerateCode(AppUser user, string method)
         {
-            var accessCode = NewOTP()+ user.TagId;
+            var accessCode = NewOTP() + user.TagId;
 
             switch (method)
             {
@@ -68,6 +74,5 @@ namespace archivesystemDomain.Services
                     return HashCode(accessCode);
             }
         }
-
     }
 }

@@ -20,7 +20,6 @@ using System.Web.Security;
 
 namespace archivesystemWebUI.Controllers
 {
-
     [Authorize(Roles = RoleNames.FolderAllowedRoles)]
     public class FolderController : Controller
     {
@@ -56,14 +55,13 @@ namespace archivesystemWebUI.Controllers
                     model.DirectChildren = null;
                     if (!hasCorrectAccessCode) SendUserAccessCodeToUser();
                     var errorMessage = hasCorrectAccessCode ? "Locked out due to inactivity, Check your mail for your OTP " :
-                        "Check your mail for your OTP" ;
+                        "Check your mail for your OTP";
                     ModelState.AddModelError("", errorMessage);
                 }
-                
+
             }
             else
                 model.CloseAccessCodeModal = true;
-
             model.Files = model.CloseAccessCodeModal ? model.Files : null;
             ViewBag.AllowCreateFolder = false;
             ViewBag.ErrorMessage = TempData["errorMessage"];

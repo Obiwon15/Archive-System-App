@@ -238,7 +238,7 @@ namespace archivesystemWebUI.Services
         public FolderPageViewModel GetRootFolderPageViewModel(string userId,string userRole)
         {
             UserData data = GetUserData(userId);
-            if (data.UserAccessLevel == _GroundLevelAccess && !userRole.Contains(RoleNames.Admin))
+            if (data.UserAccessLevel == _GroundLevelAccess && !userRole.Contains(RoleNames.Secretary))
                 return null ;
             var rootFolder = GetRootFolder();
             var model = new FolderPageViewModel
