@@ -35,6 +35,12 @@ namespace archivesystemDomain.Services
             private static readonly string NonAcademicEmail = WebConfigurationManager.AppSettings["NonAcademicEmail"];
             private static readonly string NonAcademicPhone = WebConfigurationManager.AppSettings["NonAcademicPhone"];
 
+
+            private static readonly string TestUser = "Marvelous";
+            private static readonly string TestPassword = "munafrank";
+            private static readonly string TestEmail = "munaproject20@gmail.com";
+            private static readonly string TestPhone = "0903-641-7646";
+
             
             public static async void EnsurePopulated()
             {
@@ -46,8 +52,45 @@ namespace archivesystemDomain.Services
                var facultyOfficer = await userManager.FindByNameAsync(FacultyUser);
                var manager = await userManager.FindByNameAsync(StudentUser);
                var nonAcademicStaff = await userManager.FindByNameAsync(NonAcademicUser);
+               var testUser = await userManager.FindByNameAsync(TestUser);
 
-               if (admin != null ) return;
+
+            // User created for development purpose. DELETE!!! when done
+            #region TestUserCreation
+            if (testUser != null) return;
+            testUser = new ApplicationUser
+            { UserName = TestUser, Email = TestEmail, PhoneNumber = TestPhone, EmailConfirmed = true };
+            var createTestUser = await userManager.CreateAsync(testUser, TestPassword);
+
+            if (createTestUser.Succeeded)
+            {
+                await userManager.AddToRoleAsync(testUser.Id, "Staff");
+                await userManager.AddToRoleAsync(testUser.Id, "Secretary");
+
+                dbContext.AppUsers.Add(
+                    new AppUser
+                    {
+                        Name = testUser.UserName,
+                        DepartmentId = 1,
+                        Completed = true,
+                        Gender = Gender.Female,
+                        Designation = Designation.Staff,
+                        TagId = "StaffId-09",
+                        Email = testUser.Email,
+                        UserId = testUser.Id,
+                        Phone = testUser.PhoneNumber,
+                        CreatedAt = DateTime.Now,
+                        UpdatedAt = DateTime.Now
+                    }
+                );
+                dbContext.SaveChanges();
+            }
+
+            #endregion
+
+
+
+            if (admin != null ) return;
                admin = new ApplicationUser
                     {UserName = AdminUser, Email = AdminEmail, PhoneNumber = AdminPhone, EmailConfirmed = true };
                var createAdmin = await userManager.CreateAsync(admin, AdminPassword);
@@ -57,11 +100,11 @@ namespace archivesystemDomain.Services
                     await userManager.AddToRoleAsync(admin.Id, "Admin");
                }
 
-
-               if (facultyOfficer != null) return;
+           
+            if (facultyOfficer != null) return;
                facultyOfficer = new ApplicationUser
                    { UserName = FacultyUser, Email = FacultyEmail, PhoneNumber = FacultyPhone, EmailConfirmed = true };
-               var createEmployee = await userManager.CreateAsync(facultyOfficer, FacultyPassword);
+               var createEmployee = await userManager.CreateAsync(facultyOfficer, FacultyPassword);                        
 
                if (manager != null) return;
                manager = new ApplicationUser
@@ -96,7 +139,9 @@ namespace archivesystemDomain.Services
                     );
                     dbContext.SaveChanges();
                 }
-
+            
+            
+               
 
                if (createManager.Succeeded)
                {
@@ -123,6 +168,7 @@ namespace archivesystemDomain.Services
 
                if (!createNonAcademicStaff.Succeeded) return;
                await userManager.AddToRoleAsync(nonAcademicStaff.Id, "Staff");
+               await userManager.AddToRoleAsync(nonAcademicStaff.Id, "Secretary");
 
                dbContext.AppUsers.Add(
                    new AppUser

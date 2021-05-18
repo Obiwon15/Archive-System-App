@@ -111,8 +111,7 @@
                     </li>
                 }
                 
-                @if (User.IsInRole(RoleNames.FacultyOfficer) 
-                    || User.IsInRole(RoleNames.DeptOfficer) || User.IsInRole(RoleNames.Admin))
+                @if (User.IsInRole(RoleNames.Secretary) || User.IsInRole(RoleNames.Admin))
                 {
                     
                     <li class="menu-title">

@@ -37,7 +37,7 @@ namespace archivesystemDomain.Services
         public const string userHasNoAccesscode = " userHasNoAccesscode";
         public const string RootFolderName = "Root";
         public const int MaxFolderDepth = 7;
-        public  const byte LOCKOUT_TIME = 100;
+        public  const int LOCKOUT_TIME = 1000000000;
 
     }
 
@@ -52,7 +52,7 @@ namespace archivesystemDomain.Services
         public const string Secretary="Secretary";
         public const string Alumni="Alumni";
         public const string Student="Student";
-        public const string FolderAllowedRoles = "Admin,FacultyOfficer,DeptOfficer";
+        public const string FolderAllowedRoles = "Secretary, Admin";
 
         
     }
