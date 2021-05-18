@@ -6,6 +6,6 @@
         Opened,
         InProgress,
         Rejected,
-        Closed,
+        Closed
     }
 }

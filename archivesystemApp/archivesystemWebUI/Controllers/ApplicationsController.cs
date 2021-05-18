@@ -378,7 +378,7 @@ namespace archivesystemWebUI.Controllers
             return PartialView("Sign", model);
         }
 
-        [Authorize(Roles = "DeptOfficer")]
+        [Authorize(Roles = "Secretary")]
         public ActionResult AssignUsers(int appId)
         {
             var currentUserId = User.Identity.GetUserId();
@@ -423,31 +423,32 @@ namespace archivesystemWebUI.Controllers
                 ViewBag.AddNewVersion = true;
             }
 
-            if (User.IsInRole("Secretary"))
+              
+            if (secretary && application.result.Receivers.FirstOrDefault()?.Received == true 
+                             && application.result.Archive == false && application.result.Approve == null)
             {
-                ViewBag.Secretary = true;
-                if (application.result.Receivers.FirstOrDefault()?.Received == true 
-                    && secretary && application.result.Archive == false && application.result.Approve == null)
-                {
-                    ViewBag.AssignUser = true;
-                }
+                ViewBag.AssignUser = true;
             }
+            
 
-            if (deptOfficer && application.result.Approve == null)
+            if (deptOfficer && application.result.Approve == null && application.result.Approvals.SingleOrDefault(a => a.UserId == user.result.Id)?.Approve == null)
             {
                 ViewBag.DeptOfficer = true;
                 
             }
 
-            if (!User.IsInRole("HOD")) return View(application.result);
-            ViewBag.HOD = true;
-            if (application.result.Approvals.Select(a => a.UserId).Contains(user.result.Id) && application.result.Approve == null)
+            if (hod)
+            {
+                ViewBag.HOD = true;
+            }
+
+            if (hod && application.result.Approvals.Select(a => a.UserId).Contains(user.result.Id) && application.result.Approve == null)
             {
                 ViewBag.Forward = true;
+              
             }
 
             return View(application.result);
-
         }
 
         [HttpPost]
@@ -494,7 +495,7 @@ namespace archivesystemWebUI.Controllers
            
         }
 
-        public ActionResult  Archive(int id)
+        public ActionResult Archive(int id)
         {
 
             var (archive, msg) = _applicationService.Archive(id);
@@ -539,6 +540,5 @@ namespace archivesystemWebUI.Controllers
                 model.Departments = _departmentService.GetAllDepartmentToList();
             }
         }
-
     }
 }
