@@ -285,6 +285,7 @@
     <Compile Include="Models\FolderModels\MoveItemViewModel.cs" />
     <Compile Include="Models\FolderModels\SaveFolderViewModel.cs" />
     <Compile Include="Models\FolderModels\SubfolderViewModel.cs" />
+    <Compile Include="Models\GetFileViewModel.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\RoleViewModels\AddOrEditRoleViewModel.cs" />
     <Compile Include="Models\RoleViewModels\AddtoRoleViewModel.cs" />
@@ -578,6 +579,8 @@
     <Content Include="Views\Department\_EditDepartment.cshtml" />
     <Content Include="Views\Faculty\_EditFaculty.cshtml" />
     <Content Include="Views\FileMeta\Details.cshtml" />
+    <Content Include="Views\FileMeta\GetFile.cshtml" />
+    <Content Include="Views\Shared\_VerifyAccess.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

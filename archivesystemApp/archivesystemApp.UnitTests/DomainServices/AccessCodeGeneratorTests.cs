@@ -15,56 +15,44 @@ namespace archivesystemApp.UnitTests.DomainServices
     class AccessCodeGeneratorTests
     {
         private AccessCodeGenerator _accessCodeGenerator;
-        private string _staffId;
 
         [SetUp]
         public void SetUp()
         {
             _accessCodeGenerator = new AccessCodeGenerator();
-            _staffId = "Muna123";
         }
 
         [Test]
-        public void NewCode_ContainsStaffId_ReturnsString()
+        public void NewCode_LengthOfEight_ReturnsTrue()
         {
             // Act
-            var result = _accessCodeGenerator.NewCode(_staffId);
+            var result = _accessCodeGenerator.NewCode();
 
             // Assert
-            Assert.That(result, Does.Contain(_staffId));
-            Assert.That(result, Does.EndWith(_staffId));
+            Assert.That(result.Length > 0);
+            Assert.That(result.Length == 8);
         }
 
-        [Test]
-        public void NewCode_ContainsGuid_ReturnsTrue()
-        {
-            // Act
-            var result = _accessCodeGenerator.NewCode(_staffId);
 
-            // Assert
-            Assert.That(result.Length > _staffId.Length);
-
-        }
 
         [Test]
         public void HashCode_WhenCalled_ReturnsHashedAccessCode()
         {
             // Arrange
-            var code =_accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewCode();
 
             // Act
             var result = _accessCodeGenerator.HashCode(code);
 
             // Assert
             Assert.That(result, Is.TypeOf<String>());
-
         }
 
         [Test]
         public void VerifyCode_CodeMathchesHash_ReturnsTrue()
         {
             // Arrange
-            var code = _accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewCode();
             var hash = _accessCodeGenerator.HashCode(code);
 
             // Act
@@ -78,7 +66,7 @@ namespace archivesystemApp.UnitTests.DomainServices
         public void VerifyCode_CodeDoesNotMathchHash_ReturnsTrue()
         {
             // Arrange
-            var code = _accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewCode();
             var hash = _accessCodeGenerator.HashCode(code);
 
             // Act
@@ -87,12 +75,12 @@ namespace archivesystemApp.UnitTests.DomainServices
             // Assert
             Assert.That(result, Is.False);
         }
-    
+
         [Test]
         public void GenerateCode_ForAddMethod_ReturnsTrue()
         {
             // Arrange
-            var code = _accessCodeGenerator.NewCode(_staffId);
+            var code = _accessCodeGenerator.NewCode();
             var hash = _accessCodeGenerator.HashCode(code);
 
             // Act
@@ -101,7 +89,7 @@ namespace archivesystemApp.UnitTests.DomainServices
             // Assert
             Assert.That(result, Is.False);
         }
-        
-       
+
+
     }
 }

@@ -32,5 +32,7 @@ namespace archivesystemDomain.Entities
         public DbSet<Signer> Signers { get; set; }
         public DbSet<ApplicationReceiver> ApplicationReceivers { get; set; }
         public DbSet<Activity> Activities { get; set; }
+
+      //  public System.Data.Entity.DbSet<archivesystemWebUI.Models.FolderModels.CreateFolderViewModel> CreateFolderViewModels { get; set; }
     }
 }
