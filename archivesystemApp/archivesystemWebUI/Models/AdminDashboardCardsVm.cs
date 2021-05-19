@@ -8,10 +8,10 @@ namespace archivesystemWebUI.Models
 {
     public class AdminDashboardCardsVm
     {
-        public int Appusers { get; set; }
-        public int Departments { get; set; }
-        public int AccessDetails { get; set; }
-        public int Faculties { get; set; }
-        public int Roles { get; set; }
+        public IEnumerable<AppUser> Appusers { get; set; }
+        public IEnumerable<Department> Departments { get; set; }
+        public IEnumerable<AccessDetail> AccessDetails { get; set; }
+        public IEnumerable<Faculty> Faculties { get; set; }
+        public IEnumerable<ApplicationRole> Roles { get; set; }
     }
 }

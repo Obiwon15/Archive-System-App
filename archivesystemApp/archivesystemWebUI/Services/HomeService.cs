@@ -28,11 +28,11 @@ namespace archivesystemWebUI.Services
         {
             var adminVm = new AdminDashboardCardsVm
             {
-                Appusers = _userRepository.GetAll().OrderBy(m => m.Name).Count(),
-                Roles = _roleService.GetAllRoles().Count(),
-                Departments = _deptRepository.GetAll().Count(),
-                Faculties = _facultyRepository.GetAll().Count(),
-                AccessDetails = _accessDetailsRepository.GetAccessDetails().OrderByDescending(m => m.AccessLevel.Level).Count()
+                Appusers = _userRepository.GetAll().OrderBy(m => m.Name),
+                Roles = _roleService.GetAllRoles(),
+                Departments = _deptRepository.GetAll(),
+                Faculties = _facultyRepository.GetAll(),
+                AccessDetails = _accessDetailsRepository.GetAccessDetails().OrderByDescending(m => m.AccessLevel.Level)
             };
 
             return adminVm;
