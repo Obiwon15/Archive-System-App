@@ -80,7 +80,7 @@ namespace archivesystemWebUI.Services
             _unitOfWork.Save();
             return new RequestResponse<string> { Status = HttpStatusCode.OK };
         }
-        public archivesystemDomain.Entities.File GetFile(int id, string fileName)
+        public archivesystemDomain.Entities.File GetFile(int id)
         {
             var file = _fileRepo.Get(id);
             return file;

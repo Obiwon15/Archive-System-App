@@ -46,27 +46,25 @@ namespace archivesystemWebUI.Controllers
                 TempData[GlobalConstants.userHasNoAccesscode] = true;
                 return RedirectToAction("Index", "Home");
             }
-            if (!HttpContext.User.IsInRole(RoleNames.Admin))
-            {
-                CheckForUserAccessCode(out bool hasCorrectAccessCode, out double timeSinceLastRequest);
-                model.CloseAccessCodeModal = hasCorrectAccessCode && timeSinceLastRequest <= GlobalConstants.LOCKOUT_TIME;
-                if (!hasCorrectAccessCode || timeSinceLastRequest > GlobalConstants.LOCKOUT_TIME)
-                {
-                    model.DirectChildren = null;
-                    if (!hasCorrectAccessCode) SendUserAccessCodeToUser();
-                    var errorMessage = hasCorrectAccessCode ? "Locked out due to inactivity, Check your mail for your OTP " :
-                        "Check your mail for your OTP";
-                    ModelState.AddModelError("", errorMessage);
-                }
 
+            if (!HttpContext.User.IsInRole(RoleNames.Secretary))
+            {
+                var hasCorrectAccessCode = Session[GlobalConstants.IsAccessValidated] != null;
+                model.CloseAccessCodeModal = hasCorrectAccessCode;
+                if (!hasCorrectAccessCode)
+                {
+                   model.DirectChildren = null;
+                   var errorMessage = "Please input the right code";
+                   ModelState.AddModelError("", errorMessage);
+                }
             }
-            else
-                model.CloseAccessCodeModal = true;
+           
             model.Files = model.CloseAccessCodeModal ? model.Files : null;
             ViewBag.AllowCreateFolder = false;
             ViewBag.ErrorMessage = TempData["errorMessage"];
             return View("FolderList", model);
         }
+        
 
         // GET: /folders/add
         [Route("folders/add")]
@@ -150,14 +148,14 @@ namespace archivesystemWebUI.Controllers
         public ActionResult GetFolder(int folderId)
         {
             GetFolder(out Folder folder, folderId);
-            if (folder.Name == GlobalConstants.RootFolderName || folder== null)
+            if (folder.Name == GlobalConstants.RootFolderName || folder == null)
                 return RedirectToAction(nameof(Index));
             if (HttpContext.User.IsInRole(RoleNames.Admin))
                 ViewBag.AllowCreateFolder = false;
             else
             {
-                CheckForUserAccessCode(out bool hasCorrectAccessCode, out double timeSinceLastRequest);
-                if (!hasCorrectAccessCode || timeSinceLastRequest > GlobalConstants.LOCKOUT_TIME)
+                var hasCorrectAccessCode = Session[GlobalConstants.IsAccessValidated] != null;
+                if (!hasCorrectAccessCode)
                     return RedirectToAction(nameof(Index), new { returnUrl = $"/folders/{folderId}" });
 
                 VerifyAccessAndFilterFolderSubFolders(out bool hasAuthorizedAccessToFolder, folder);
@@ -279,7 +277,6 @@ namespace archivesystemWebUI.Controllers
             if (result.Status == HttpStatusCode.OK) 
             {
                 Session[GlobalConstants.IsAccessValidated] = true;
-                Session[GlobalConstants.LastVisit] = DateTime.Now;
             } 
 
             return Json(result);
@@ -299,16 +296,7 @@ namespace archivesystemWebUI.Controllers
         
 
         #region Private Methods
-        private void CheckForUserAccessCode(out bool hasCorrectAccessCode, out double timeSinceLastRequest)
-        {
-            hasCorrectAccessCode =
-               Session[GlobalConstants.IsAccessValidated] != null && (bool)Session[GlobalConstants.IsAccessValidated];
-
-            var lastVisitTime = Session[GlobalConstants.LastVisit] ?? new DateTime();
-            timeSinceLastRequest = (DateTime.Now - (DateTime)lastVisitTime).TotalMinutes;
-        }
-
-
+      
         private void GetFolder(out Folder folder, int folderId)
         {
             folder = _service.GetFolder(folderId);

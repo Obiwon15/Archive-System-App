@@ -155,9 +155,7 @@ namespace archivesystemWebUI.Services
             if (user == null)
                 return null;
             var userDetails = _repo.AccessDetailsRepo.Find(x => x.AppUserId == user.Id)?.SingleOrDefault();
-            if (userDetails == null) return null;
-            var timeDiff = DateTime.Now - userDetails.UpdatedAt;
-            if (timeDiff > new TimeSpan(0, GlobalConstants.LOCKOUT_TIME, 0)) return null;
+            if (userDetails == null) return null;;
             return userDetails.AccessCode;
         }
 
@@ -170,10 +168,7 @@ namespace archivesystemWebUI.Services
             var userDetails = _repo.AccessDetailsRepo.Find(x => x.AppUserId == user.Id)?.SingleOrDefault();
             if (userDetails == null) return new RequestResponse<string> { 
                 Status = HttpStatusCode.Forbidden,Message="You are not yet permitted to view documents" };
-            var timeDiff = DateTime.Now - userDetails.UpdatedAt;
-
-            if (timeDiff > new TimeSpan(0, GlobalConstants.LOCKOUT_TIME, 0)) return new RequestResponse<string>{
-                Status=HttpStatusCode.BadRequest,Message="Locked Out: Check mail for new OTP"};
+           
             if (_repo.CodeGenerator.VerifyCode(code, userDetails.AccessCode)) return new RequestResponse<string>{
                     Status = HttpStatusCode.OK, Message = "access code is correct"};
             return new RequestResponse<string>
@@ -220,7 +215,9 @@ namespace archivesystemWebUI.Services
                 CreatedAt = x.CreatedAt,
                 UpdatedAt = x.UpdatedAt,
                 ContentType=x.ContentType,
-                IsArchived= x.IsArchived
+                IsArchived= x.IsArchived,
+                AccessLevelId = x.AccessLevelId,
+                IsLocked = x.IsLocked
 
             });;
             return folderfilesmodel;
@@ -310,20 +307,16 @@ namespace archivesystemWebUI.Services
             if(userAccessDetails.Count() != 1) return FolderServiceResult.NotFound;
 
             var code=_repo.CodeGenerator.NewOTP();
-            var userAccessDetail = userAccessDetails.First();
-            userAccessDetail.UpdatedAt = DateTime.Now;
-            userAccessDetail.AccessCode = _repo.CodeGenerator.HashCode(code);
 
             await  _repo.MailSender.SendEmailAsync(
                     user.Single().Email,
                     "One Time AccessCode",
                     $"Hi , Here is your one time accesscode {code}"
                     );
-            _repo.Save();
+
             return FolderServiceResult.Success;
         }
-
-        
+      
         #region Private Methods
         private int GetFolderCurrentDepth(int parentId)
         {
