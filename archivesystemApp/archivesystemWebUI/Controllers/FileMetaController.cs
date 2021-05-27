@@ -8,6 +8,7 @@ using archivesystemDomain.Entities;
 using archivesystemDomain.Interfaces;
 using archivesystemDomain.Services;
 using archivesystemWebUI.Infrastructures;
+using archivesystemWebUI.Infrastructures.Filters;
 using archivesystemWebUI.Interfaces;
 using archivesystemWebUI.Models;
 using archivesystemWebUI.Models.FolderModels;
@@ -51,7 +52,7 @@ namespace archivesystemWebUI.Controllers
         {
             if (!ModelState.IsValid)
                return Json(new RequestResponse<string> { Status = HttpStatusCode.BadRequest,
-                    Message = "Some required feilds were missing" });
+                    Message = "Some required fields were missing" });
 
             var file = _fileService.Create(model, model.FileBase);
             if (file.save)  return Json( new RequestResponse<string> {Status=HttpStatusCode.Created,
@@ -104,54 +105,27 @@ namespace archivesystemWebUI.Controllers
             return PartialView(files);
         }
 
-        [HttpGet]
-        public ActionResult GetFile(int id, string fileName)
+        [VerifyAccess]
+        [ValidateAntiForgeryToken]
+
+        public FileContentResult GetFile(int id, string fileName)
         {
-            var model = new GetFileViewModel { FileId = id, FileName = fileName };
-            return PartialView("_VerifyAccess", model);
-        }
+            var file = _fileService.GetFile(id);
 
-        [HttpPost]
-        public FileContentResult GetFile(GetFileViewModel model)
-        {
-            
+            if (file == null)
+            {
+                return null;
+            }
 
-            var file = _fileService.GetFile(model.FileId, model.FileName);
+            //Response.AppendHeader("Content-Disposition", "inline; filename=" + fileName
 
-            if (file == null) return null;
+            if (file.IsArchived) return File(file.Content, "application/zip", fileName.Split('.')[0] + ".zip");
 
-            var user = _userService.GetById(HttpContext.User.Identity.GetUserId());
-            var userAccessDetails = _userAccessService.GetByAppUserId(user.result.Id);
-
-            if (file.AccessLevelId > userAccessDetails.AccessLevelId) return null;
-
-
-                //Response.AppendHeader("Content-Disposition", "inline; filename=" + fileName
-
-            if (file.IsArchived) return File(file.Content, "application/zip", model.FileName.Split('.')[0]+".zip");
-
-            Response.AddHeader("Content-Disposition", "attachment; filename=" + model.FileName);
+            Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
             return File(file.Content, file.ContentType);
         }
-        
-        //public FileContentResult GetFile(int id, string fileName)
-        //{
-        //    var file = _fileService.GetFile(id, fileName);
 
-        //    if (file==null)
-        //    {
-        //        return null;
-        //    }
-            
-        //    //Response.AppendHeader("Content-Disposition", "inline; filename=" + fileName
-            
-        //    if(file.IsArchived) return File(file.Content, "application/zip", fileName.Split('.')[0]+".zip");
-
-        //    Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
-        //    return File(file.Content, file.ContentType);
-        //}
-
-       public JsonResult VerifyAccess(string AccessCode)
+        public JsonResult VerifyAccess(string AccessCode)
         {
             if (string.IsNullOrEmpty(AccessCode) || string.IsNullOrWhiteSpace(AccessCode))
             {
