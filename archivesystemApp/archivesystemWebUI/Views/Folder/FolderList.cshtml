@@ -233,8 +233,8 @@
     </script>
 
     <script>
-        function GetForm(url, id,  formId) {
-            $.get(url, { id: id}, 
+        function GetForm(url, id, filename, formId) {
+            $.get(url, { id: id, fileName: filename}, 
                 function (response) {
                     $("#modalContent").html(response);
                     $("#modal").modal("show");
@@ -259,6 +259,36 @@
                 window.location.reload();
 
             } else if (response == "failure") {
+                $("#modal").html(response.model);
+                $("#modal").modal("show");
+                $.validator.unobtrusive.parse("#VerifyAccessForm");
+            }
+        }
+
+        function OnVerifySuccess(response) {
+            if (response == "success") {
+
+               
+
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Access Confirmed!',
+                    showConfirmButton: true,
+                    timer: 2000
+                });
+
+                window.location.reload();
+
+            } else if (response == "failure") {
+                $("#modal").html(response.model);
+                $("#modal").modal("show");
+                $.validator.unobtrusive.parse("#VerifyAccessForm");
+            }
+        }
+
+        function OnVerifyFailure(response) {
+            if (response == "failure") {
                 $("#modal").html(response.model);
                 $("#modal").modal("show");
                 $.validator.unobtrusive.parse("#VerifyAccessForm");
