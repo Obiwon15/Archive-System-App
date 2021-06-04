@@ -54,7 +54,7 @@ namespace archivesystemDomain.Services
 
         public async Task<string> GenerateCode(AppUser user, string method)
         {
-            var accessCode = NewOTP() + user.TagId;
+            var accessCode = NewCode();
 
             switch (method)
             {
