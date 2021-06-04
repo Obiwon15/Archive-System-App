@@ -47,16 +47,18 @@ namespace archivesystemWebUI.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-
-            var hasCorrectAccessCode = Session[GlobalConstants.IsAccessValidated] != null;
-            model.CloseAccessCodeModal = hasCorrectAccessCode;
-            if (!hasCorrectAccessCode)
+            if (!HttpContext.User.IsInRole(RoleNames.Secretary))
             {
-                model.DirectChildren = null;
-                var errorMessage = "Please input the right code";
-                ModelState.AddModelError("", errorMessage);
+                var hasCorrectAccessCode = Session[GlobalConstants.IsAccessValidated] != null;
+                model.CloseAccessCodeModal = hasCorrectAccessCode;
+                if (!hasCorrectAccessCode)
+                {
+                   model.DirectChildren = null;
+                   var errorMessage = "Please input the right code";
+                   ModelState.AddModelError("", errorMessage);
+                }
             }
-
+           
             model.Files = model.CloseAccessCodeModal ? model.Files : null;
             ViewBag.AllowCreateFolder = false;
             ViewBag.ErrorMessage = TempData["errorMessage"];
@@ -275,7 +277,7 @@ namespace archivesystemWebUI.Controllers
             if (result.Status == HttpStatusCode.OK) 
             {
                 Session[GlobalConstants.IsAccessValidated] = true;
-            }
+            } 
 
             return Json(result);
         }

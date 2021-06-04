@@ -3,7 +3,7 @@
 @using archivesystemDomain.Entities
 
 
-<div id="AIM-overlay">
+<div id="AIM-overlay"> 
 
     <div id="EAC-con">
         <h2>Access Code Verification</h2>
@@ -16,11 +16,9 @@
             </div>
         </form>
         <div class="submit-section">
-            <button style=" margin:auto;background-color:#6f42c1" class="btn btn-primary submit-btn EAC-btn" type="submit"
-                    id="verifyaccesstoken-btn" onclick="VerifyAccessToken(event)">
-                Submit
-            </button>
            
+            <button class="btn btn-primary submit-btn"id="verifyaccesstoken-btn" onclick="VerifyAccessToken(event)">Submit</button>
+
         </div>
         <div id="confirming-code" class="fa-2x" style="color: gray; display: none">
             <span class="sr-only">Uploading. Hang tight!</span>
@@ -33,53 +31,8 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     <script src="~/Content/assets/js/folderControllerScript.js"></script>
-    <script>
-        async function VerifyAccessToken(event) {
-            event.preventDefault();
-            document.getElementById("verifyaccesstoken-btn").disabled = true;
-            let verificationToken = document.getElementsByName("__RequestVerificationToken")[0].value;
-            let input = document.getElementById('EAC-code')
-            var accessCode = input.value;
-            var returnUrl = input.getAttribute("data-returnUrl");
-            resp = await fetch("/Folder/VerifyAccessCode", {
-                method: "POST",
-                headers: {
-                    __RequestVerificationToken: verificationToken,
-                    'content-type': "application/json"
-                },
-                body: JSON.stringify({
-                    accessCode: accessCode,
-
-                })
-            })
-            let validationMessageDiv = document.getElementById("EAC-form").children[1];
-            let respJson = await resp.json();
-
-            if (respJson.Status === 200) {
-                validationMessageDiv.innerHTML = "";
-                Swal.fire({
-                    position: 'top-end',
-                    icon: 'success',
-                    title: 'Access Granted!!!',
-                    showConfirmButton: false,
-                    timer: 2000
-                });
-
-                location.href = returnUrl;
-                return;
-            }
-            else {
-                document.getElementById("verifyaccesstoken-btn").disabled = false;
-                validationMessageDiv.innerHTML = (
-                    `<ul>
-                <li>${respJson.Message}</li>
-            </ul>`)
-            }
-
-        }
-    </script>
 }
-
+    
 
 
 

@@ -97,22 +97,17 @@ namespace archivesystemWebUI.Controllers
             
             return Json(result);
         }
-        
-    
-        public JsonResult LockFile(int id, bool lockFile)
-        {
-            var result = _fileService.LockFile(id, lockFile);
-            return Json(result, JsonRequestBehavior.AllowGet);
-        }
-
         public ActionResult GetAllFiles(int folderId)
         {
+
             var files = _fileService.GetFiles(folderId);
            
             return PartialView(files);
         }
 
         [VerifyAccess]
+        [ValidateAntiForgeryToken]
+
         public FileContentResult GetFile(int id, string fileName)
         {
             var file = _fileService.GetFile(id);

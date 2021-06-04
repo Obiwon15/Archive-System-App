@@ -37,7 +37,6 @@ namespace archivesystemWebUI.Services
             if (fileBase != null)  model.File = _upsertFile.Save(model.File, fileBase);
             if (model.Archive) model.File.Content = ZipFile(model.File, model.Title +"." +model.FileBase.FileName.Split('.').Last());
 
-            model.File.IsLocked = false;
             model.File.IsArchived = model.Archive;
             model.File.AccessLevelId = model.AccessLevelId;
             model.File.FileMeta = new FileMeta
@@ -126,26 +125,5 @@ namespace archivesystemWebUI.Services
                 return ms.ToArray();
             }
         }
-
-        public (string, string) LockFile(int id, bool lockFile)
-        {
-            var file = _fileRepo.Get(id);
-            if (file == null)
-            {
-                return ("failure", "File not found");
-            }
-
-            file.IsLocked = lockFile;
-            _unitOfWork.Save();
-
-            if (lockFile)
-            {
-                return ("success", "locked");
-            }
-
-            return ("success", "unlocked");
-
-        }
-
     }
 }

@@ -22,7 +22,6 @@ namespace archivesystemDomain.Entities
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
         public bool IsArchived { get; set; }
-        public bool IsLocked { get; set; }
 
 
     }

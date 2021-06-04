@@ -11,8 +11,19 @@ namespace archivesystemWebUI.Infrastructures.Filters
 {
     public class VerifyAccessAttribute : FilterAttribute, IActionFilter
     {
-     
-        private readonly ApplicationDbContext _context= new ApplicationDbContext();
+        private IUserAccessService _userAccessService;
+        private IUserService _userService;
+        private IFileService _fileService;
+        private readonly ApplicationDbContext _context= DependencyResolver.Current.GetService<ApplicationDbContext>();
+
+        [Inject]
+        public IUserAccessService UserAccessService { get { return _userAccessService; } set { this._userAccessService = value; } }
+        [Inject]
+        public IUserService UserService { get { return _userService; } set { this._userService = value; } }
+        [Inject]
+        public IFileService FileService { get { return _fileService; } set { this._fileService = value; } }
+
+       
 
         public void OnActionExecuting(ActionExecutingContext filterContext)
         {
