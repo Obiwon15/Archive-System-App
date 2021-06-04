@@ -48,6 +48,7 @@ namespace archivesystemWebUI.Services
                 {
                     AppUserId = user.Id,
                     AccessLevelId = model.AccessLevel,
+                    AccessCode = await  _accessCode.GenerateCode(user, add),
                     Status = Status.Active,
                     CreatedAt=DateTime.Now,
                     UpdatedAt=DateTime.Now,

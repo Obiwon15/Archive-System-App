@@ -428,3 +428,50 @@ const startResendOTPCountdown = () => {
 
 }
 
+const Toast = Swal.mixin({
+    toast: true,
+    position: "top",
+    showConfirmButton: false,
+    timer: 2000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener("mouseenter", Swal.stopTimer);
+        toast.addEventListener("mouseleave", Swal.resumeTimer);
+    }
+});
+
+
+async function Lock(id, isLock) {
+    debugger;
+    $.ajax({
+        url: `/FileMeta/LockFile/${id}?lockFile=${isLock}`,
+        type: "POST",
+        contentType: "application/json;charset=UTF-8",
+        dataType: "json",
+        success: function (response) {
+            if (response.Item1 == "success") {
+                Toast.fire({
+                    icon: "success",
+                    title: `File ${response.Item2} Successfully`
+                });
+                location.reload();
+            } else if (response.Item1 ==  "failure") {
+                Toast.fire({
+                    title: `${response.Item2}`,
+                    icon: "error"
+                });
+                location.reload();
+            }
+        },
+        failure: function () {
+            Toast.fire({
+                title: "Lock failed",
+                icon: "error"
+            });
+        }
+    })
+      
+};  
+
+
+

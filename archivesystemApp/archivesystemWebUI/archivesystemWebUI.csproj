@@ -256,6 +256,14 @@
     <Compile Include="Migrations\202104100515151_addedIsArchivedFlagToFilesEntity.Designer.cs">
       <DependentUpon>202104100515151_addedIsArchivedFlagToFilesEntity.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202105281058536_AddedLockedColumn.cs" />
+    <Compile Include="Migrations\202105281058536_AddedLockedColumn.Designer.cs">
+      <DependentUpon>202105281058536_AddedLockedColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202106020938112_unknown.cs" />
+    <Compile Include="Migrations\202106020938112_unknown.Designer.cs">
+      <DependentUpon>202106020938112_unknown.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\AdminDashboardCardsVm.cs" />
     <Compile Include="Models\ApplicationVm.cs" />
@@ -583,7 +591,7 @@
     <Content Include="Views\Department\_EditDepartment.cshtml" />
     <Content Include="Views\Faculty\_EditFaculty.cshtml" />
     <Content Include="Views\FileMeta\Details.cshtml" />
-    <Content Include="Views\FileMeta\GetFile.cshtml" />
+    <Content Include="Views\FileMeta\VerifyAccess.cshtml" />
     <Content Include="Views\Shared\_VerifyAccess.cshtml" />
     <Content Include="Views\Shared\_AdminCards.cshtml" />
     <Content Include="Views\Shared\_SecretaryDashboardCards.cshtml" />
@@ -621,6 +629,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202104100515151_addedIsArchivedFlagToFilesEntity.resx">
       <DependentUpon>202104100515151_addedIsArchivedFlagToFilesEntity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202105281058536_AddedLockedColumn.resx">
+      <DependentUpon>202105281058536_AddedLockedColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202106020938112_unknown.resx">
+      <DependentUpon>202106020938112_unknown.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

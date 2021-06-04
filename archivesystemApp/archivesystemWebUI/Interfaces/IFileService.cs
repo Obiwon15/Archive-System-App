@@ -14,5 +14,6 @@ namespace archivesystemWebUI.Interfaces
         File GetFile(int id);
         RequestResponse<string> DeleteFile(int id);
         RequestResponse<string> ArchiveFile(int fileId);
+        (string, string) LockFile(int id, bool lockFile);
     }
 }

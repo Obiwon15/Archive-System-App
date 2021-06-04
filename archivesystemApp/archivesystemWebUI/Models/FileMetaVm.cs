@@ -28,6 +28,7 @@ namespace archivesystemWebUI.Models
         [Display(Name = "Attach File")]
         [MIMEType(mimeTypes:"docx,doc,pdf,ppt,pptx,zip,xls,xlsx")]
         public HttpPostedFileBase FileBase { get; set; }
-      
+        public bool IsLocked { get; set; }
+
     }
 }
