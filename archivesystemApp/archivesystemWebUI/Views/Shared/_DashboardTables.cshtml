@@ -1,4 +1,4 @@
-﻿@model archivesystemWebUI.Models.DashboardCardsVm
+﻿@model archivesystemWebUI.Models.AdminDashboardCardsVm
 
 
 <div class="row">
@@ -18,7 +18,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (var item in Model.AdminDashboardCardsVm.Appusers.Take(5))
+                            @foreach (var item in Model.Appusers.Take(5))
                             {
                             <tr>
                                 <td><h2 ><a href="@Url.Action("Details", "Users",new {id = item.Id })" style="color: blue;">@item.Name</a></h2></td>
@@ -52,7 +52,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (var item in Model.AdminDashboardCardsVm.AccessDetails.Take(5))
+                            @foreach (var item in Model.AccessDetails.Take(5))
                             {
                             <tr>
                                 <td><h2><a href="@Url.Action("Details", "Users",new {id = item.AppUserId })" style="color: blue;">@item.AppUser.Name</a></h2></td>
